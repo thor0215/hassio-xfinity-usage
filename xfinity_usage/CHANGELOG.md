@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.0
+
+- Restored Supervisor permissions and stopped the unnecessary looping when the options update fails ([#209]https://github.com/thor0215/hassio-xfinity-usage/issues/209).
+- Dependency updates:
+  - Bumps cryptography from 50.0.2 to 51.0.1 ([PR #208](https://github.com/thor0215/hassio-xfinity-usage/pull/208)).
+
 ## 2026.11.3
 
 - Dependency updates:
