@@ -1,7 +1,7 @@
 name: "Xfinity Internet and Mobile Usage"
 description: "Get Xfinity Internet and Mobile Usage Data"
 url: "https://github.com/thor0215/hassio-xfinity-usage"
-version: "2026.11.3"
+version: "2026.12.0"
 image: "ghcr.io/thor0215/hassio-xfinity-usage"
 slug: "xfinity-usage"
 init: false
@@ -11,6 +11,8 @@ arch:
 startup: application
 boot: auto
 homeassistant_api: true
+hassio_api: true
+hassio_role: manager
 map:
   - type: app_config
     read_only: false

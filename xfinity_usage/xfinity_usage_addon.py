@@ -109,9 +109,14 @@ def main():
                 del addon_config_options['xfinity_code']
 
             #logger.debug(json.dumps(addon_config_options))
-            update_addon_options(addon_config_options)
+            options_updated = update_addon_options(addon_config_options)
             xfinityToken.delete_token_code_file_data()
-            restart_addon()
+            if options_updated:
+                restart_addon()
+            else:
+                logger.warning(
+                    "Could not save the refresh token to add-on options; continuing with the token file"
+                )
 
         if is_mqtt_available() :
             # Initialize and connect to MQTT server

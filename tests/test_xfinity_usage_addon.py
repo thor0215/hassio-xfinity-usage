@@ -478,11 +478,31 @@ def test_main_token_refresh_hassio(mock_is_hassio, mock_exit, mock_xfinity_token
     """Test token refresh handling in Hass.io when refresh_token is missing from options."""
     mock_xfinity_token.OAUTH_TOKEN = {'refresh_token': 'new_refresh'}
     mock_helper_functions['get_addon_options'].return_value = {}
+    mock_helper_functions['update_addon_options'].return_value = True
 
     main()
 
     mock_helper_functions['update_addon_options'].assert_called_once()
     mock_helper_functions['restart_addon'].assert_called_once()
+    mock_xfinity_token.delete_token_code_file_data.assert_called_once()
+    mock_exit.assert_called_once_with(exit_code.SUCCESS.value)
+
+@patch('builtins.exit')
+@patch(f'{ADDON_MODULE}.is_hassio', return_value=True)
+@patch(f'{ADDON_MODULE}._BYPASS', 0)
+def test_main_token_refresh_hassio_update_failed(
+    mock_is_hassio, mock_exit, mock_xfinity_token, mock_my_account, mock_helper_functions
+):
+    """Do not restart the add-on when saving options fails."""
+    mock_xfinity_token.OAUTH_TOKEN = {'refresh_token': 'new_refresh'}
+    mock_helper_functions['get_addon_options'].return_value = {}
+    mock_helper_functions['update_addon_options'].return_value = False
+
+    main()
+
+    mock_helper_functions['update_addon_options'].assert_called_once()
+    mock_helper_functions['restart_addon'].assert_not_called()
+    mock_xfinity_token.delete_token_code_file_data.assert_called_once()
     mock_exit.assert_called_once_with(exit_code.SUCCESS.value)
 
 @patch('builtins.exit')
